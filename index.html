@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ETERNITYNEWS • Beranda</title>
+  <meta name="description" content="ETERNITYNEWS — portal media/koran online gratis dan cepat.">
+  <meta property="og:title" content="ETERNITYNEWS">
+  <meta property="og:description" content="Berita cepat, ringan, dan gratis dari ETERNITYNEWS.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://picsum.photos/1200/630">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="logo.svg" alt="ETERNITYNEWS" height="24" style="vertical-align:middle; margin-right:8px;">ETERNITYNEWS</a>
+    <nav class="nav">
+      <a href="/">Beranda</a>
+      <a href="#terbaru">Terbaru</a>
+      <a href="#kategori">Kategori</a>
+      <a href="tentang.html">Tentang</a>
+      <a href="kontak.html">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <h1>Berita cepat, ringan, dan gratis.</h1>
+      <p>Template statis: host gratis di GitHub Pages/Netlify/Cloudflare Pages. Edit <code>posts.json</code> untuk memuat berita Anda.</p>
+      <a class="btn" href="#terbaru">Lihat Berita Terbaru</a>
+    </div>
+    <img alt="Berita" src="https://picsum.photos/seed/eternity/640/360" loading="lazy">
+  </section>
+
+  <section id="kategori" class="category-filter">
+    <h2>Kategori</h2>
+    <div id="categories" class="chips"></div>
+  </section>
+
+  <section id="terbaru">
+    <h2>Terbaru</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container fgrid">
+    <div>
+      <strong>ETERNITYNEWS</strong><br>
+      &copy; <span id="year"></span> Semua hak cipta.
+    </div>
+    <div>
+      <a href="kebijakan-privasi.html">Kebijakan Privasi</a><br>
+      <a href="koreksi.html">Koreksi & Hak Jawab</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const state = {{ posts: [], filtered: [] }};
+
+function formatDate(iso) {{ const d = new Date(iso); return d.toLocaleDateString('id-ID', {{ year: 'numeric', month: 'long', day: 'numeric' }}); }}
+
+function renderCategories() {{
+  const cats = Array.from(new Set(state.posts.map(p => p.section))).sort();
+  const wrapper = document.getElementById('categories');
+  wrapper.innerHTML = '';
+  const all = document.createElement('button');
+  all.className = 'chip active';
+  all.textContent = 'Semua';
+  all.onclick = () => {{ document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); all.classList.add('active'); renderGrid(state.posts); }};
+  wrapper.appendChild(all);
+  cats.forEach(cat => {{
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = cat;
+    btn.onclick = () => {{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid(state.posts.filter(p => p.section === cat));
+    }};
+    wrapper.appendChild(btn);
+  }});
+}}
+
+function renderGrid(items) {{
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  items.sort((a,b) => new Date(b.date) - new Date(a.date)).forEach(p => {{
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <a class="thumb" href="article.html?slug=${{encodeURIComponent(p.slug)}}">
+        <img src="${{p.image}}" alt="${{p.title}}" loading="lazy">
+      </a>
+      <div class="card-body">
+        <a class="pill" href="#" onclick="return false;">${{p.section}}</a>
+        <h3><a href="article.html?slug=${{encodeURIComponent(p.slug)}}">${{p.title}}</a></h3>
+        <p class="meta">${{formatDate(p.date)}} • ${{p.author}}</p>
+        <p class="excerpt">${{p.excerpt}}</p>
+      </div>
+    `;
+    grid.appendChild(card);
+  }});
+}}
+
+fetch('posts.json')
+  .then(r => r.json())
+  .then(data => {{ state.posts = data.posts; renderCategories(); renderGrid(state.posts); }})
+  .catch(err => {{ document.getElementById('grid').innerHTML = '<p>Gagal memuat data.</p>'; console.error(err); }});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

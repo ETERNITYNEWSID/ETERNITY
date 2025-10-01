@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artikel • ETERNITYNEWS</title>
+  <meta name="description" content="Baca artikel dari ETERNITYNEWS.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/"><img src="logo.svg" alt="ETERNITYNEWS" height="24" style="vertical-align:middle; margin-right:8px;">ETERNITYNEWS</a>
+    <nav class="nav">
+      <a href="/">Beranda</a>
+      <a href="index.html#terbaru">Terbaru</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container article">
+  <article id="article"></article>
+  <aside class="sidebar">
+    <h3>Artikel Lain</h3>
+    <ul id="related"></ul>
+  </aside>
+</main>
+
+<footer class="site-footer">
+  <div class="container fgrid">
+    <div>&copy; <span id="year"></span> ETERNITYNEWS</div>
+    <div><a href="kebijakan-privasi.html">Kebijakan Privasi</a></div>
+  </div>
+</footer>
+
+<script>
+function formatDate(iso) {{ const d = new Date(iso); return d.toLocaleDateString('id-ID', {{ year: 'numeric', month: 'long', day: 'numeric' }}); }}
+function getParam(name) {{ return new URLSearchParams(location.search).get(name); }}
+fetch('posts.json')
+  .then(r => r.json())
+  .then(data => {{
+    const slug = getParam('slug');
+    const post = data.posts.find(p => p.slug === slug) || data.posts[0];
+    const el = document.getElementById('article');
+    if (!post) {{ el.innerHTML = '<p>Artikel tidak ditemukan.</p>'; return; }}
+    document.title = post.title + ' • ETERNITYNEWS';
+    el.innerHTML = `
+      <h1>${{post.title}}</h1>
+      <p class="meta">${{formatDate(post.date)}} • ${{post.author}} • <span class="pill">${{post.section}}</span></p>
+      <img class="hero" src="${{post.image}}" alt="${{post.title}}">
+      <div class="content">${{post.body}}</div>
+      <p class="back"><a href="/">← Kembali ke beranda</a></p>
+    `;
+    const rel = data.posts.filter(p => p.slug !== post.slug).slice(0,5);
+    const ul = document.getElementById('related');
+    ul.innerHTML = rel.map(p => `<li><a href="article.html?slug=${{encodeURIComponent(p.slug)}}">${{p.title}}</a></li>`).join('');
+  }})
+  .catch(err => {{ document.getElementById('article').innerHTML = '<p>Gagal memuat artikel.</p>'; console.error(err); }});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "posts": [
+    {
+      "slug": "selamat-datang-di-eternitynews",
+      "title": "Selamat Datang di ETERNITYNEWS",
+      "excerpt": "Template gratis untuk menerbitkan portal berita Anda sekarang juga.",
+      "body": "<p>Ini adalah artikel contoh. Edit berkas <code>posts.json</code> untuk menambah/ubah berita.</p>",
+      "section": "Umum",
+      "author": "Redaksi",
+      "date": "2025-10-01",
+      "image": "https://picsum.photos/seed/eternitynews/800/450"
+    },
+    {
+      "slug": "editorial-misi-eternitynews",
+      "title": "Editorial: Misi ETERNITYNEWS",
+      "excerpt": "Akurat, cepat, dan berpihak pada fakta.",
+      "body": "<p>Gunakan halaman <em>Koreksi & Hak Jawab</em> untuk transparansi pembaca.</p>",
+      "section": "Opini",
+      "author": "Pimpinan Redaksi",
+      "date": "2025-10-01",
+      "image": "https://picsum.photos/seed/editorial/800/450"
+    }
+  ]
+}
